@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NEXUS · Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#fff7f7;--bg1:#f4f2f2;--bg2:#fbf6f6;--bg3:#ffffff;--bg4:#f2f2f2;
+  --c0:#080505;--c1:#100a0a;--c2:#120d0d;--c3:#444;--c4:#333;
+  --ok:#fff;--err:#666;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.15);
+  --sans:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--c0);font-family:var(--sans);min-height:100vh;font-size:14px;}
+
+/* TOPBAR */
+.topbar{
+  position:sticky;top:0;z-index:10;
+  display:flex;align-items:center;padding:0 40px;height:56px;
+  background:var(--bg1);border-bottom:1px solid var(--border2);
+}
+.tlogo{display:flex;align-items:center;gap:12px;}
+.tlogo-box{width:28px;height:28px;background:var(--c0);border-radius:6px;display:flex;align-items:center;justify-content:center;}
+.tlogo-box span{font-family:var(--mono);font-size:10px;font-weight:700;color:#000;}
+.tlogo-name{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:3px;}
+.tlogo-div{width:1px;height:16px;background:var(--border2);margin:0 4px;}
+.tlogo-sub{font-size:11px;color:var(--c2);letter-spacing:1px;text-transform:uppercase;font-family:var(--mono);}
+.spacer{flex:1;}
+.back{
+  font-size:11px;color:var(--c2);font-family:var(--mono);text-decoration:none;
+  border:1px solid var(--border2);padding:6px 14px;border-radius:6px;
+  transition:all 0.2s;letter-spacing:0.5px;
+}
+.back:hover{color:var(--c0);border-color:var(--c0);}
+
+/* PAGE */
+.page{max-width:1200px;margin:0 auto;padding:40px 40px;}
+
+/* STATS GRID */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border2);border:1px solid var(--border2);border-radius:12px;overflow:hidden;margin-bottom:48px;}
+.sc{background:var(--bg1);padding:24px 28px;}
+.sc-n{font-family:var(--mono);font-size:32px;font-weight:700;color:var(--c0);line-height:1;}
+.sc-l{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--c2);font-family:var(--mono);margin-top:8px;}
+
+/* SECTION */
+.sec{margin-bottom:48px;}
+.sec-hdr{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border2);}
+.sec-title{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--c0);}
+.sec-action{font-size:11px;color:var(--c2);font-family:var(--mono);background:none;border:none;cursor:pointer;letter-spacing:0.5px;transition:color 0.2s;}
+.sec-action:hover{color:var(--c0);}
+
+/* INSIGHTS */
+.insights{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.insight{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px 22px;}
+.insight-num{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--c0);margin-bottom:4px;}
+.insight-label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--c2);font-family:var(--mono);margin-bottom:10px;}
+.insight-bar{height:3px;background:var(--bg4);border-radius:2px;overflow:hidden;margin-bottom:10px;}
+.insight-fill{height:100%;background:var(--c0);border-radius:2px;transition:width 0.5s ease;}
+.insight-note{font-size:12px;color:var(--c2);line-height:1.6;}
+
+/* STAR DISPLAY */
+.stars-display{display:flex;gap:2px;align-items:center;}
+.star-filled{color:var(--c0);font-size:14px;}
+.star-empty{color:var(--c4);font-size:14px;}
+.star-none{font-size:11px;color:var(--c3);font-family:var(--mono);letter-spacing:0.5px;}
+
+/* FEEDBACK TABLE */
+.fb-wrap{border:1px solid var(--border2);border-radius:10px;overflow:hidden;}
+.fb-table{width:100%;border-collapse:collapse;}
+.fb-table th{
+  text-align:left;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--c2);font-family:var(--mono);font-weight:500;
+  padding:12px 18px;background:var(--bg2);border-bottom:1px solid var(--border2);
+}
+.fb-table td{padding:14px 18px;border-bottom:1px solid var(--border);vertical-align:top;}
+.fb-table tr:last-child td{border-bottom:none;}
+.fb-table tr:hover td{background:var(--bg2);}
+.td-user{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--c0);white-space:nowrap;}
+.td-q{font-size:13px;color:var(--c1);line-height:1.5;max-width:260px;}
+.td-comment{font-size:13px;color:var(--c1);line-height:1.6;max-width:300px;}
+.no-comment{font-size:11px;color:var(--c3);font-style:italic;font-family:var(--mono);}
+.td-date{font-size:10px;color:var(--c2);font-family:var(--mono);white-space:nowrap;}
+.empty-state{text-align:center;padding:48px;color:var(--c3);font-family:var(--mono);font-size:12px;letter-spacing:1px;}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="tlogo">
+    <div class="tlogo-box"><span>N</span></div>
+    <div class="tlogo-name">NEXUS</div>
+    <div class="tlogo-div"></div>
+    <div class="tlogo-sub">Admin Panel</div>
+  </div>
+  <div class="spacer"></div>
+  <a href="/" class="back">← Back to App</a>
+</header>
+
+<div class="page">
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="sc"><div class="sc-n" id="sDocs">—</div><div class="sc-l">Documents</div></div>
+    <div class="sc"><div class="sc-n" id="sChunks">—</div><div class="sc-l">Chunks</div></div>
+    <div class="sc"><div class="sc-n" id="sQueries">—</div><div class="sc-l">Queries</div></div>
+    <div class="sc"><div class="sc-n" id="sFb">—</div><div class="sc-l">Feedback</div></div>
+  </div>
+
+  <!-- Insights -->
+  <div class="sec">
+    <div class="sec-hdr">
+      <div class="sec-title">Insights</div>
+    </div>
+    <div class="insights" id="insights">
+      <div class="insight"><div class="insight-num">—</div><div class="insight-label">Avg Rating</div><div class="insight-bar"><div class="insight-fill" style="width:0%"></div></div><div class="insight-note">Loading...</div></div>
+    </div>
+  </div>
+
+  <!-- Feedback -->
+  <div class="sec">
+    <div class="sec-hdr">
+      <div class="sec-title">User Feedback</div>
+      <button class="sec-action" onclick="loadAll()">↻ Refresh</button>
+    </div>
+    <div class="fb-wrap">
+      <table class="fb-table">
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Question</th>
+            <th>Rating</th>
+            <th>Comment</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="fbBody">
+          <tr><td colspan="5" class="empty-state">LOADING...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+async function loadAll(){ await Promise.all([loadStats(), loadFeedback()]); }
+
+async function loadStats(){
+  try{
+    const r=await fetch('/api/stats'); const d=await r.json();
+    document.getElementById('sDocs').textContent=d.documents;
+    document.getElementById('sChunks').textContent=d.chunks;
+    document.getElementById('sQueries').textContent=d.queries;
+  }catch(e){}
+  try{
+    const r=await fetch('/api/admin/feedback'); const d=await r.json();
+    document.getElementById('sFb').textContent=d.length;
+    renderInsights(d);
+  }catch(e){}
+}
+
+async function loadFeedback(){
+  const body=document.getElementById('fbBody');
+  try{
+    const r=await fetch('/api/admin/feedback'); const d=await r.json();
+    if(!d.length){ body.innerHTML='<tr><td colspan="5" class="empty-state">NO FEEDBACK YET</td></tr>'; return; }
+    body.innerHTML=d.map(f=>`
+      <tr>
+        <td><div class="td-user">${esc(f.username||'Anonymous')}</div></td>
+        <td><div class="td-q">${esc(f.question||'—')}</div></td>
+        <td>${starDisplay(f.rating)}</td>
+        <td>${f.comment?`<div class="td-comment">${esc(f.comment)}</div>`:'<span class="no-comment">—</span>'}</td>
+        <td><div class="td-date">${formatDate(f.created_at)}</div></td>
+      </tr>`).join('');
+  }catch(e){ body.innerHTML='<tr><td colspan="5" class="empty-state">FAILED TO LOAD</td></tr>'; }
+}
+
+function starDisplay(rating){
+  if(!rating) return '<span class="star-none">NO RATING</span>';
+  const n=parseInt(rating)||0;
+  if(isNaN(n)||n===0) return '<span class="star-none">NO RATING</span>';
+  let h='<div class="stars-display">';
+  for(let i=1;i<=5;i++) h+=`<span class="${i<=n?'star-filled':'star-empty'}">★</span>`;
+  h+=`<span style="font-size:11px;color:var(--c2);font-family:var(--mono);margin-left:7px;">${n}/5</span>`;
+  h+='</div>';
+  return h;
+}
+
+function renderInsights(data){
+  const el=document.getElementById('insights');
+  if(!data.length){
+    el.innerHTML='<div class="insight"><div class="insight-num">—</div><div class="insight-label">No feedback yet</div><div class="insight-note">Feedback will appear here once users start rating responses.</div></div>';
+    return;
+  }
+
+  const rated=data.filter(f=>f.rating&&!isNaN(parseInt(f.rating)));
+  const avg=rated.length?rated.reduce((s,f)=>s+parseInt(f.rating),0)/rated.length:0;
+  const withComments=data.filter(f=>f.comment&&f.comment.trim()).length;
+  const uniqueUsers=[...new Set(data.map(f=>f.username||'Anonymous'))].length;
+
+  el.innerHTML=`
+    <div class="insight">
+      <div class="insight-num">${avg?avg.toFixed(1):'—'}</div>
+      <div class="insight-label">Avg Rating</div>
+      <div class="insight-bar"><div class="insight-fill" style="width:${avg?avg/5*100:0}%"></div></div>
+      <div class="insight-note">Based on ${rated.length} rated response${rated.length!==1?'s':''}.</div>
+    </div>
+    <div class="insight">
+      <div class="insight-num">${withComments}</div>
+      <div class="insight-label">Comments</div>
+      <div class="insight-bar"><div class="insight-fill" style="width:${data.length?withComments/data.length*100:0}%"></div></div>
+      <div class="insight-note">${withComments} user${withComments!==1?'s':''} left written feedback.</div>
+    </div>
+    <div class="insight">
+      <div class="insight-num">${uniqueUsers}</div>
+      <div class="insight-label">Users</div>
+      <div class="insight-bar"><div class="insight-fill" style="width:${Math.min(uniqueUsers*10,100)}%"></div></div>
+      <div class="insight-note">${uniqueUsers} unique user${uniqueUsers!==1?'s':''} gave feedback.</div>
+    </div>`;
+}
+
+function formatDate(d){
+  if(!d) return '—';
+  return d.replace('T',' ').slice(0,16);
+}
+
+function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+loadAll();
+</script>
+</body>
+</html>
